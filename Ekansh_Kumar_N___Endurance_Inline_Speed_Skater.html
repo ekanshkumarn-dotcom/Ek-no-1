@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8d0808" />
+  <title>Ekansh Kumar N — Endurance Inline Speed Skater</title>
+  <meta name="description" content="Ekansh Kumar N — Indian endurance inline speed skater. Points, Elimination, Marathon racing, sports science, and sponsorships." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for razor-sharp negative-tracking display type -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: '#170909',
+            espresso: '#100606',
+            cream: '#fff5df',
+            gold: '#ffbf35',
+            crimson: '#970d0d',
+            ember: '#f04419',
+            parchment: '#f2e7d5',
+            parchmentInk: '#260d0b',
+            parchmentAccent: '#a21a12',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --cream: #fff5df;
+      --gold: #ffbf35;
+      --red: #970d0d;
+      --ink: #170909;
+      --parchment: #f2e7d5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--ink);
+      color: var(--cream);
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Signature Radial Crimson-Ember Hero Gradient */
+    .hero-gradient {
+      background: radial-gradient(ellipse at 72% 43%, #f04419 0%, #b5120e 34%, #650708 75%, #300607 100%);
+    }
+
+    /* Contact Section Gradient */
+    .contact-gradient {
+      background: linear-gradient(130deg, #9c0d0d 0%, #e33b19 100%);
+    }
+
+    /* Concentric Oval Track-Lane Rings */
+    .track-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        opacity: 0.22;
+      }
+      50% {
+        opacity: 0.42;
+      }
+    }
+
+    .ring-pulse-1 {
+      animation: pulseRing 7s ease-in-out infinite;
+    }
+    .ring-pulse-2 {
+      animation: pulseRing 9s ease-in-out infinite 1.5s;
+    }
+    .ring-pulse-3 {
+      animation: pulseRing 11s ease-in-out infinite 3s;
+    }
+
+    /* Iconic Arched Portrait Frame with 3D Tilt */
+    .portrait-arch {
+      border-radius: 48% 48% 12px 12px;
+      border: 1px solid rgba(255, 232, 199, 0.42);
+      background: linear-gradient(160deg, rgba(245, 216, 173, 0.22), rgba(36, 7, 7, 0.72));
+      box-shadow: 0 30px 90px rgba(35, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .portrait-arch::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 232, 199, 0.34);
+      border-radius: 48% 48% 8px 8px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Kinetic Infinite Marquee */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Display Typography Helpers */
+    .display-hero {
+      font-size: clamp(4.1rem, 12.2vw, 11.8rem);
+      line-height: 0.80;
+      letter-spacing: -0.075em;
+      font-weight: 900;
+    }
+
+    .display-h2 {
+      font-size: clamp(2.5rem, 6.6vw, 5.8rem);
+      line-height: 0.92;
+      letter-spacing: -0.065em;
+      font-weight: 900;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #100606;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #650708;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffbf35;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-ink">
+
+  <!-- ==================== 1. STICKY GLASSMORPHIC HEADER ==================== -->
+  <header id="sticky-nav" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-5 sm:px-10 lg:px-16 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="inline-flex items-center gap-2.5 text-xs sm:text-[13px] tracking-[0.18em] font-extrabold text-cream hover:text-gold transition-colors">
+        <span class="w-2 h-2 rounded-full bg-gold inline-block"></span>
+        <span>EK / ATHLETE</span>
+      </a>
+
+      <!-- Live Status Pill (Hidden on very small screens, visible sm+) -->
+      <div class="hidden sm:inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-ink/45 backdrop-blur-md border border-cream/20 text-[11px] font-bold tracking-[0.16em] text-cream/90">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
+        </span>
+        <span>BENGALURU, IN • ACTIVE SEASON</span>
+      </div>
+
+      <!-- Menu Trigger Button -->
+      <div class="flex items-center gap-2.5">
+        <a href="#contact" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold text-[#260b08] text-xs font-extrabold tracking-wide hover:-translate-y-0.5 transition-transform">
+          <span>Partner / Connect</span>
+          <span>↗</span>
+        </a>
+        <button id="menu-open-btn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+          class="w-12 h-12 rounded-full border border-cream/35 bg-ink/30 backdrop-blur-md flex flex-col items-center justify-center gap-1.5 text-cream hover:border-gold hover:text-gold transition-all cursor-pointer">
+          <span class="w-5 h-0.5 bg-current rounded-full transition-transform"></span>
+          <span class="w-3.5 h-0.5 bg-current rounded-full transition-transform self-end mr-3.5"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== FULLSCREEN MENU OVERLAY ==================== -->
+  <div id="menu-overlay" class="fixed inset-0 z-50 bg-[#120505]/95 backdrop-blur-xl hidden opacity-0 transition-opacity duration-300 flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-7">
+    <!-- Top Row -->
+    <div class="max-w-7xl w-full mx-auto flex items-center justify-between">
+      <span class="text-xs tracking-[0.18em] font-extrabold text-gold">EK / ATHLETE NAVIGATION</span>
+      <button id="menu-close-btn" type="button" aria-label="Close navigation menu"
+        class="w-12 h-12 rounded-full border border-cream/35 flex items-center justify-center text-cream hover:border-gold hover:text-gold hover:rotate-90 transition-all cursor-pointer text-xl">
+        ✕
+      </button>
+    </div>
+
+    <!-- Center Links -->
+    <nav class="max-w-7xl w-full mx-auto my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      <ul class="lg:col-span-8 space-y-3 sm:space-y-4">
+        <li>
+          <a href="#top" class="menu-link group flex items-baseline gap-4 text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-cream hover:text-gold transition-colors">
+            <span class="text-xs sm:text-sm font-extrabold tracking-[0.2em] text-gold/80">00</span>
+            <span>Start Line</span>
+            <span class="text-2xl sm:text-4xl opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-gold">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="#about" class="menu-link group flex items-baseline gap-4 text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-cream hover:text-gold transition-colors">
+            <span class="text-xs sm:text-sm font-extrabold tracking-[0.2em] text-gold/80">01</span>
+            <span>The Athlete</span>
+            <span class="text-2xl sm:text-4xl opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-gold">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="#highlights" class="menu-link group flex items-baseline gap-4 text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-cream hover:text-gold transition-colors">
+            <span class="text-xs sm:text-sm font-extrabold tracking-[0.2em] text-gold/80">02</span>
+            <span>On The Record</span>
+            <span class="text-2xl sm:text-4xl opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-gold">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="menu-link group flex items-baseline gap-4 text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-cream hover:text-gold transition-colors">
+            <span class="text-xs sm:text-sm font-extrabold tracking-[0.2em] text-gold/80">03</span>
+            <span>Sponsorship & Contact</span>
+            <span class="text-2xl sm:text-4xl opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-gold">↗</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Quick Contact Card inside Overlay -->
+      <div class="lg:col-span-4 p-6 rounded-3xl border border-cream/15 bg-cream/5 space-y-4">
+        <div class="text-[11px] font-extrabold tracking-[0.2em] text-gold uppercase">Direct Athlete Desk</div>
+        <p class="text-sm text-cream/80 leading-relaxed">
+          Available for brand partnerships, skating equipment collaborations, media features, and sports science initiatives.
+        </p>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a href="#contact" class="menu-link px-5 py-3 rounded-full bg-gold text-[#260b08] text-xs font-extrabold tracking-wide">
+            Build Inquiry ↗
+          </a>
+          <button type="button" onclick="copyEmailAddress()" class="px-5 py-3 rounded-full border border-cream/35 text-cream text-xs font-extrabold hover:border-gold hover:text-gold transition-colors cursor-pointer">
+            Copy Email
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Bottom Metadata -->
+    <div class="max-w-7xl w-full mx-auto flex flex-wrap justify-between items-center gap-4 border-t border-cream/15 pt-5 text-xs text-cream/65">
+      <span>EKANSH KUMAR N — INLINE SPEED SKATER</span>
+      <span>BENGALURU, INDIA • TEAM INDIA</span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. DYNAMIC HERO SECTION ==================== -->
+  <section id="top" class="hero-gradient relative min-h-[100svh] flex flex-col justify-between pt-28 pb-10 px-5 sm:px-10 lg:px-16 overflow-hidden">
+    
+    <!-- Concentric Oval Track-Lane Rings (Interactive Mouse Parallax + Gentle Pulse) -->
+    <div id="track-rings-container" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div data-depth="18" class="track-ring ring-pulse-1 border border-[#ffd5a5]/30 w-[135vw] h-[52vw] -left-[20vw] top-[36%] -rotate-[17deg]"></div>
+      <div data-depth="32" class="track-ring ring-pulse-2 border border-[#ffd5a5]/25 w-[142vw] h-[45vw] -left-[22vw] top-[45%] -rotate-[17deg]"></div>
+      <div data-depth="12" class="track-ring ring-pulse-3 border border-gold/20 w-[125vw] h-[60vw] -left-[14vw] top-[28%] -rotate-[17deg]"></div>
+    </div>
+
+    <!-- Main Hero Content Container -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center pt-4 pb-8">
+      
+      <!-- Left Column: Monumental Typography & Actions -->
+      <div class="lg:col-span-7 xl:col-span-8 flex flex-col justify-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ink/35 border border-cream/20 w-fit mb-6 backdrop-blur-sm">
+          <span id="hero-eyebrow" data-config-key="heroEyebrow" class="text-[11px] font-extrabold tracking-[0.2em] text-gold uppercase">Indian Endurance Inline Speed Skater</span>
+        </div>
+
+        <h1 class="display-hero text-cream select-none">
+          <span id="hero-first" data-config-key="firstName" class="block">Ekansh</span>
+          <span id="hero-middle" data-config-key="middleName" class="block">Kumar</span>
+          <span class="block text-cream"><span id="hero-last" data-config-key="lastName">N</span><span class="text-gold">.</span></span>
+        </h1>
+
+        <p id="hero-bio" data-config-key="heroBio" class="mt-7 sm:mt-9 max-w-xl text-base sm:text-xl lg:text-[22px] leading-snug text-cream/95 font-medium">
+          Endurance inline speed skater representing India — built for Points, Elimination, 10,000m Track/Road, and 42km Marathon racing.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 mt-7">
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-gold text-[#260b08] font-extrabold text-sm sm:text-[15px] shadow-lg shadow-black/25 hover:-translate-y-1 transition-all">
+            <span>Connect with Ekansh</span>
+            <span>↗</span>
+          </a>
+          <a href="#about" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border-[1.5px] border-cream/85 bg-white/[0.06] text-cream font-extrabold text-sm sm:text-[15px] hover:bg-cream hover:text-ink hover:-translate-y-1 transition-all">
+            <span>Explore my journey</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Iconic Arched Portrait Frame with 3D Tilt & Live Photo Upload -->
+      <div class="lg:col-span-5 xl:col-span-4 flex flex-col items-center lg:items-end justify-center">
+        <div id="portrait-tilt-wrapper" class="relative w-[260px] sm:w-[310px] lg:w-[350px] h-[360px] sm:h-[430px] lg:h-[490px]">
+          
+          <!-- Hidden File Input for Live Portrait Upload -->
+          <input type="file" id="portrait-file-input" accept="image/*" class="hidden" aria-label="Upload athlete portrait photo" />
+
+          <div id="portrait-card" class="portrait-arch relative w-full h-full overflow-hidden flex flex-col items-center justify-center text-center p-6 group cursor-pointer" title="Click to preview your skating portrait">
+            
+            <!-- Uploaded Image Preview Layer -->
+            <img id="portrait-preview-img" src="" alt="Ekansh Kumar N skating portrait" class="hidden absolute inset-0 w-full h-full object-cover object-center z-[1] transition-transform duration-500 group-hover:scale-105" />
+            
+            <!-- Subtle Dark Gradient Overlay when Photo is Loaded so Buttons Stay Legible -->
+            <div id="portrait-photo-overlay" class="hidden absolute inset-0 bg-gradient-to-t from-[#170909]/85 via-transparent to-[#170909]/25 z-[1]"></div>
+
+            <!-- Default Placeholder Content -->
+            <div id="portrait-placeholder" class="relative z-[3] flex flex-col items-center text-[#ffe9c6] px-4 transition-opacity duration-300">
+              <span class="text-6xl sm:text-7xl font-black tracking-[-0.08em] leading-none text-cream mb-3">EK</span>
+              <span class="text-[11px] font-bold uppercase tracking-[0.16em] leading-relaxed text-[#ffe9c6]/90 max-w-[190px]">
+                Replace this space with your favourite skating portrait
+              </span>
+              <span class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold/95 text-[#260b08] text-[11px] font-extrabold tracking-wide shadow-md group-hover:scale-105 transition-transform">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+                <span>Upload Photo</span>
+              </span>
+            </div>
+
+            <!-- Controls Bar (Visible when photo is uploaded or hovered) -->
+            <div id="portrait-controls" class="hidden absolute bottom-5 left-4 right-4 z-[4] flex items-center justify-center gap-2">
+              <button type="button" id="change-photo-btn" class="px-3.5 py-2 rounded-full bg-gold text-[#260b08] text-[11px] font-extrabold tracking-wide shadow-lg hover:brightness-105 transition cursor-pointer">
+                Change Photo
+              </button>
+              <button type="button" id="reset-photo-btn" class="px-3.5 py-2 rounded-full bg-ink/80 border border-cream/30 text-cream text-[11px] font-extrabold tracking-wide backdrop-blur-md hover:border-gold hover:text-gold transition cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Scroll Cue -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto flex items-center justify-between text-[10px] sm:text-[11px] font-extrabold tracking-[0.22em] text-cream/75 pt-2">
+      <span>POINTS • ELIMINATION • 42KM MARATHON</span>
+      <a href="#about" class="inline-flex items-center gap-2 hover:text-gold transition-colors">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="animate-bounce">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== KINETIC INFINITE MARQUEE TICKER ==================== -->
+  <div class="marquee-wrapper bg-espresso border-y border-cream/15 py-4 overflow-hidden select-none">
+    <div class="marquee-track flex items-center gap-8 text-xs sm:text-sm font-extrabold tracking-[0.22em] text-cream/90 uppercase">
+      <!-- Set 1 -->
+      <span class="text-gold">★</span>
+      <span>ENDURANCE INLINE SPEED SKATING</span>
+      <span class="text-gold">•</span>
+      <span>POINTS &amp; ELIMINATION</span>
+      <span class="text-gold">•</span>
+      <span>10,000M TRACK &amp; ROAD</span>
+      <span class="text-gold">•</span>
+      <span>42KM MARATHON</span>
+      <span class="text-gold">•</span>
+      <span>TEAM INDIA</span>
+      <span class="text-gold">•</span>
+      <span>ASIAN CHAMPIONSHIPS &amp; EUROPEAN CUP</span>
+      <span class="text-gold">•</span>
+      <span>SPORTS &amp; EXERCISE SCIENCE</span>
+      <!-- Set 2 (Seamless Loop Duplicate) -->
+      <span class="text-gold">★</span>
+      <span>ENDURANCE INLINE SPEED SKATING</span>
+      <span class="text-gold">•</span>
+      <span>POINTS &amp; ELIMINATION</span>
+      <span class="text-gold">•</span>
+      <span>10,000M TRACK &amp; ROAD</span>
+      <span class="text-gold">•</span>
+      <span>42KM MARATHON</span>
+      <span class="text-gold">•</span>
+      <span>TEAM INDIA</span>
+      <span class="text-gold">•</span>
+      <span>ASIAN CHAMPIONSHIPS &amp; EUROPEAN CUP</span>
+      <span class="text-gold">•</span>
+      <span>SPORTS &amp; EXERCISE SCIENCE</span>
+    </div>
+  </div>
+
+  <!-- ==================== 3. INTERACTIVE ATHLETE TELEMETRY & FOCUS EXPLORER ==================== -->
+  <section id="about" class="bg-ink py-20 sm:py-28 lg:py-32 px-5 sm:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal">
+        <div class="text-[11px] font-extrabold tracking-[0.22em] text-gold uppercase">01 / The athlete</div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <!-- Left Column: Narrative -->
+        <div class="lg:col-span-6 reveal">
+          <h2 id="about-heading" data-config-key="aboutHeading" class="display-h2 text-cream mb-7">
+            Built for<br />the distance.
+          </h2>
+          <p id="about-p1" data-config-key="aboutParagraph1" class="text-lg sm:text-xl lg:text-[23px] leading-relaxed text-[#eadcc9]">
+            I’m Ekansh Kumar N, an Indian endurance inline speed skater competing on the national and international stage. When races stretch across 10,000m, 15,000m, and full 42km marathons, victory belongs to discipline, pack intelligence, and relentless aerobic engine.
+          </p>
+          <p id="about-p2" data-config-key="aboutParagraph2" class="mt-5 text-base sm:text-lg leading-relaxed text-[#cdb9a5]">
+            Balancing high-volume endurance blocks with a B.Sc. in Sports &amp; Exercise Science in Bengaluru, every training session is structured around VO2 kinetics, lactate clearance, drafting efficiency, and decisive late-race kicks.
+          </p>
+
+          <!-- Interactive Prompt Hint -->
+          <div class="mt-8 inline-flex items-center gap-2 text-xs font-bold tracking-wider text-gold/90 uppercase">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span>Select any telemetry pillar to inspect focus metrics</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 2x2 Stat Grid + Dynamic Readout Panel -->
+        <div class="lg:col-span-6 reveal">
+          <div id="telemetry-grid" class="grid grid-cols-2 gap-3.5 sm:gap-4" role="tablist" aria-label="Athlete Focus Pillars">
+            
+            <!-- Pillar 0 -->
+            <button type="button" data-pillar="0" role="tab" aria-selected="true"
+              class="telemetry-card text-left p-5 sm:p-6 rounded-2xl border border-gold bg-cream/[0.08] transition-all cursor-pointer group focus:outline-none">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-extrabold tracking-[0.2em] text-gold uppercase">01 / Discipline</span>
+                <span class="w-2 h-2 rounded-full bg-gold transition-transform group-hover:scale-125"></span>
+              </div>
+              <strong class="block text-2xl sm:text-4xl font-black tracking-tight text-cream">Endurance</strong>
+              <span class="block mt-1 text-xs sm:text-sm text-[#cdb9a5]">Points, Elimination &amp; Marathon</span>
+            </button>
+
+            <!-- Pillar 1 -->
+            <button type="button" data-pillar="1" role="tab" aria-selected="false"
+              class="telemetry-card text-left p-5 sm:p-6 rounded-2xl border border-cream/20 bg-white/[0.02] hover:border-cream/45 transition-all cursor-pointer group focus:outline-none">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-extrabold tracking-[0.2em] text-cream/60 uppercase">02 / Flag</span>
+                <span class="w-2 h-2 rounded-full bg-cream/30 transition-transform group-hover:scale-125"></span>
+              </div>
+              <strong class="block text-2xl sm:text-4xl font-black tracking-tight text-cream">India</strong>
+              <span class="block mt-1 text-xs sm:text-sm text-[#cdb9a5]">Asian &amp; European circuits</span>
+            </button>
+
+            <!-- Pillar 2 -->
+            <button type="button" data-pillar="2" role="tab" aria-selected="false"
+              class="telemetry-card text-left p-5 sm:p-6 rounded-2xl border border-cream/20 bg-white/[0.02] hover:border-cream/45 transition-all cursor-pointer group focus:outline-none">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-extrabold tracking-[0.2em] text-cream/60 uppercase">03 / Arenas</span>
+                <span class="w-2 h-2 rounded-full bg-cream/30 transition-transform group-hover:scale-125"></span>
+              </div>
+              <strong class="block text-2xl sm:text-4xl font-black tracking-tight text-cream">Track &amp; Road</strong>
+              <span class="block mt-1 text-xs sm:text-sm text-[#cdb9a5]">10k, 15k &amp; 42km circuits</span>
+            </button>
+
+            <!-- Pillar 3 -->
+            <button type="button" data-pillar="3" role="tab" aria-selected="false"
+              class="telemetry-card text-left p-5 sm:p-6 rounded-2xl border border-cream/20 bg-white/[0.02] hover:border-cream/45 transition-all cursor-pointer group focus:outline-none">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-extrabold tracking-[0.2em] text-cream/60 uppercase">04 / Edge</span>
+                <span class="w-2 h-2 rounded-full bg-cream/30 transition-transform group-hover:scale-125"></span>
+              </div>
+              <strong class="block text-2xl sm:text-4xl font-black tracking-tight text-cream">Sports Science</strong>
+              <span class="block mt-1 text-xs sm:text-sm text-[#cdb9a5]">VO2, lactate &amp; pacing</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Telemetry Readout Panel -->
+          <div id="telemetry-readout" class="mt-4 p-6 sm:p-7 rounded-3xl border border-gold/40 bg-gradient-to-br from-[#260b0b] to-[#140707] shadow-2xl transition-all duration-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cream/15">
+              <div>
+                <span id="readout-tag" class="text-[10px] font-extrabold tracking-[0.2em] text-gold uppercase">01 / DISCIPLINE TELEMETRY</span>
+                <h3 id="readout-title" class="text-xl sm:text-2xl font-black tracking-tight text-cream mt-0.5">Endurance &amp; Pack Racing</h3>
+              </div>
+              <span id="readout-badge" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold">
+                110mm / 125mm Endurance Setup
+              </span>
+            </div>
+
+            <p id="readout-desc" class="mt-4 text-sm sm:text-base text-[#eadcc9] leading-relaxed">
+              Engineered for high-pace Points, Elimination, and 42km Marathon racing — combining sustained aerobic threshold output, smart peloton positioning, and decisive late-race attacks.
+            </p>
+
+            <!-- Focus Metrics Bars -->
+            <div id="readout-metrics" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-3.5 rounded-2xl bg-black/30 border border-cream/10">
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span id="metric-1-label" class="text-cream/80">Aerobic Threshold &amp; Pack Tactics</span>
+                  <span id="metric-1-val" class="text-gold">97%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-cream/10 overflow-hidden">
+                  <div id="metric-1-bar" class="h-full bg-gold rounded-full transition-all duration-500" style="width: 97%"></div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-black/30 border border-cream/10">
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span id="metric-2-label" class="text-cream/80">Late-Race Elimination &amp; Kick</span>
+                  <span id="metric-2-val" class="text-gold">95%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-cream/10 overflow-hidden">
+                  <div id="metric-2-bar" class="h-full bg-gold rounded-full transition-all duration-500" style="width: 95%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. FILTERABLE RACE & MILESTONE SHOWCASE (PARCHMENT CONTRAST) ==================== -->
+  <section id="highlights" class="bg-parchment text-parchmentInk py-20 sm:py-28 lg:py-32 px-5 sm:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Top Header & Filter Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 reveal">
+        <div>
+          <div class="text-[11px] font-extrabold tracking-[0.22em] text-parchmentAccent uppercase">02 / On the record</div>
+          <h2 id="highlights-heading" data-config-key="highlightsHeading" class="display-h2 text-parchmentInk mt-4">
+            Endurance wins<br />the final laps.
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="milestone-filters" class="flex flex-wrap gap-2.5" role="group" aria-label="Filter career milestones">
+          <button type="button" data-filter="all"
+            class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide bg-parchmentInk text-cream shadow-sm transition-all cursor-pointer">
+            All Milestones
+          </button>
+          <button type="button" data-filter="international"
+            class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide border border-parchmentInk/25 text-parchmentInk hover:border-parchmentAccent hover:text-parchmentAccent transition-all cursor-pointer">
+            International
+          </button>
+          <button type="button" data-filter="national"
+            class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide border border-parchmentInk/25 text-parchmentInk hover:border-parchmentAccent hover:text-parchmentAccent transition-all cursor-pointer">
+            National
+          </button>
+          <button type="button" data-filter="science"
+            class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide border border-parchmentInk/25 text-parchmentInk hover:border-parchmentAccent hover:text-parchmentAccent transition-all cursor-pointer">
+            Endurance &amp; Science
+          </button>
+        </div>
+      </div>
+
+      <!-- Milestone Cards Grid -->
+      <div id="milestones-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered dynamically via JS for seamless filtering & modal syncing -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MILESTONE DETAIL MODAL ==================== -->
+  <div id="milestone-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/85 backdrop-blur-md opacity-0 transition-opacity duration-250" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="milestone-modal-card" class="relative w-full max-w-2xl rounded-3xl bg-parchment text-parchmentInk border-2 border-parchmentAccent/30 shadow-2xl overflow-hidden transform scale-95 transition-transform duration-250">
+      
+      <!-- Modal Top Accent Bar -->
+      <div class="bg-parchmentInk text-cream px-6 sm:px-8 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-category-badge" class="px-3 py-1 rounded-full bg-gold text-[#260b08] text-[10px] font-extrabold tracking-[0.16em] uppercase">
+            INTERNATIONAL
+          </span>
+          <span id="modal-location" class="text-xs font-bold text-cream/80">Germany</span>
+        </div>
+        <button type="button" id="modal-close-btn" aria-label="Close milestone details"
+          class="w-9 h-9 rounded-full border border-cream/25 flex items-center justify-center text-cream hover:border-gold hover:text-gold transition-colors cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8 space-y-5">
+        <h3 id="modal-title" class="text-2xl sm:text-4xl font-black tracking-tight text-parchmentInk leading-tight">
+          European Cup Circuit
+        </h3>
+
+        <p id="modal-summary" class="text-base sm:text-lg text-[#4b352e] leading-relaxed">
+          Detailed race experience and performance breakdown.
+        </p>
+
+        <!-- Key Highlights Box -->
+        <div class="p-5 rounded-2xl bg-[#e7d8c0] border border-parchmentInk/10 space-y-2.5">
+          <div class="text-[11px] font-extrabold tracking-[0.18em] text-parchmentAccent uppercase">Circuit &amp; Performance Highlights</div>
+          <ul id="modal-bullets" class="space-y-2 text-sm sm:text-base text-parchmentInk font-medium">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <!-- Circuit Tags -->
+        <div id="modal-tags" class="flex flex-wrap gap-2 pt-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Modal Footer: Next / Previous Navigation -->
+      <div class="px-6 sm:px-8 py-4 bg-[#e7d8c0]/70 border-t border-parchmentInk/15 flex items-center justify-between gap-4">
+        <button type="button" id="modal-prev-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-parchmentInk/25 text-xs font-extrabold text-parchmentInk hover:bg-parchmentInk hover:text-cream transition-colors cursor-pointer">
+          <span>←</span>
+          <span>Previous</span>
+        </button>
+        <span id="modal-counter" class="text-xs font-extrabold tracking-widest text-parchmentInk/60">1 / 4</span>
+        <button type="button" id="modal-next-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-parchmentInk text-cream text-xs font-extrabold hover:bg-parchmentAccent transition-colors cursor-pointer">
+          <span>Next Milestone</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. INTERACTIVE SPONSORSHIP & COLLABORATION INQUIRY SECTION ==================== -->
+  <section id="contact" class="contact-gradient py-20 sm:py-28 lg:py-32 px-5 sm:px-10 lg:px-16 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <div class="text-[11px] font-extrabold tracking-[0.22em] text-gold uppercase">03 / Let’s connect</div>
+        <h2 class="display-h2 text-cream mt-4">
+          Have a project,<br />partnership or race in mind?
+        </h2>
+        <p class="mt-5 text-base sm:text-xl text-cream/90">
+          For brand sponsorships, equipment partnerships, media features, and athlete enquiries.
+        </p>
+
+        <!-- Direct Quick-Action Bar -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="copyEmailAddress()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ink/35 border border-cream/35 text-cream text-xs sm:text-sm font-extrabold backdrop-blur-md hover:bg-ink/55 hover:border-gold transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+            </svg>
+            <span id="email-display-text">ekansh.skating@example.com</span>
+            <span class="text-gold text-[11px] uppercase tracking-wider ml-1">Copy</span>
+          </button>
+
+          <a id="instagram-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-cream/60 bg-white/10 text-cream text-xs sm:text-sm font-extrabold hover:bg-cream hover:text-ink transition-all">
+            <span id="instagram-label">Instagram</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Inquiry Builder Card -->
+      <div class="mt-12 max-w-3xl mx-auto rounded-3xl bg-[#170909]/92 border border-cream/20 p-6 sm:p-10 shadow-2xl backdrop-blur-xl reveal">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-cream/15">
+          <div>
+            <span class="text-[10px] font-extrabold tracking-[0.2em] text-gold uppercase">Interactive Inquiry Builder</span>
+            <h3 class="text-xl sm:text-2xl font-black tracking-tight text-cream mt-0.5">Compose Partnership Brief</h3>
+          </div>
+          <span class="text-xs text-cream/65">Instant Email or Clipboard Export</span>
+        </div>
+
+        <form id="inquiry-form" class="mt-6 space-y-6" onsubmit="return false;">
+          <!-- Step 1: Inquiry Type Pills -->
+          <div>
+            <label class="block text-xs font-extrabold tracking-[0.16em] text-cream/80 uppercase mb-3">
+              1. Select Collaboration Category
+            </label>
+            <div id="inquiry-type-pills" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-type="Brand Sponsorship"
+                class="inquiry-type-btn active-type text-left px-4 py-3.5 rounded-2xl border border-gold bg-gold/15 text-cream text-xs sm:text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer">
+                <span>Brand Sponsorship</span>
+                <span class="text-gold">●</span>
+              </button>
+              <button type="button" data-type="Media / Interview"
+                class="inquiry-type-btn text-left px-4 py-3.5 rounded-2xl border border-cream/20 bg-white/[0.03] text-cream/80 hover:border-cream/45 text-xs sm:text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer">
+                <span>Media / Interview</span>
+                <span class="text-cream/30">○</span>
+              </button>
+              <button type="button" data-type="Event / Exhibition"
+                class="inquiry-type-btn text-left px-4 py-3.5 rounded-2xl border border-cream/20 bg-white/[0.03] text-cream/80 hover:border-cream/45 text-xs sm:text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer">
+                <span>Event / Exhibition</span>
+                <span class="text-cream/30">○</span>
+              </button>
+              <button type="button" data-type="Track & Sports Science"
+                class="inquiry-type-btn text-left px-4 py-3.5 rounded-2xl border border-cream/20 bg-white/[0.03] text-cream/80 hover:border-cream/45 text-xs sm:text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer">
+                <span>Track &amp; Sports Science</span>
+                <span class="text-cream/30">○</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Name / Organization -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="sender-name" class="block text-xs font-extrabold tracking-[0.14em] text-cream/80 uppercase mb-2">
+                2. Your Name
+              </label>
+              <input id="sender-name" type="text" placeholder="e.g. Rohan Sharma"
+                class="w-full px-4 py-3.5 rounded-2xl bg-black/45 border border-cream/20 text-cream placeholder-cream/35 text-sm focus:outline-none focus:border-gold transition-colors" />
+            </div>
+            <div>
+              <label for="sender-org" class="block text-xs font-extrabold tracking-[0.14em] text-cream/80 uppercase mb-2">
+                Organization / Brand
+              </label>
+              <input id="sender-org" type="text" placeholder="e.g. Apex Athletics India"
+                class="w-full px-4 py-3.5 rounded-2xl bg-black/45 border border-cream/20 text-cream placeholder-cream/35 text-sm focus:outline-none focus:border-gold transition-colors" />
+            </div>
+          </div>
+
+          <!-- Step 3: Brief Message -->
+          <div>
+            <label for="sender-message" class="block text-xs font-extrabold tracking-[0.14em] text-cream/80 uppercase mb-2">
+              3. Project or Race Details
+            </label>
+            <textarea id="sender-message" rows="3" placeholder="Share timeline, campaign goals, or event details..."
+              class="w-full px-4 py-3.5 rounded-2xl bg-black/45 border border-cream/20 text-cream placeholder-cream/35 text-sm focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <button type="button" id="launch-mailto-btn"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-gold text-[#260b08] font-extrabold text-sm sm:text-[15px] hover:-translate-y-0.5 transition-all cursor-pointer shadow-lg">
+              <span>Launch Pre-Filled Email</span>
+              <span>↗</span>
+            </button>
+            <button type="button" id="copy-inquiry-btn"
+              class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-cream/40 bg-white/[0.04] text-cream font-extrabold text-sm hover:border-gold hover:text-gold transition-all cursor-pointer">
+              <span>Copy Formatted Brief</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-espresso border-t border-cream/10 px-5 sm:px-10 lg:px-16 py-7 text-xs font-bold tracking-wider text-[#bba99a]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>© <span id="year"></span> EKANSH KUMAR N</span>
+      <div class="flex items-center gap-5">
+        <a href="#top" class="inline-flex items-center gap-1.5 text-cream hover:text-gold transition-colors">
+          <span>BACK TO TOP</span>
+          <span>↑</span>
+        </a>
+        <button type="button" id="owner-mode-toggle-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-cream/20 text-[11px] text-cream/75 hover:border-gold hover:text-gold transition-colors cursor-pointer">
+          <span>⚙</span>
+          <span>Owner Edit Mode</span>
+        </button>
+      </div>
+      <span>INDIA · ENDURANCE INLINE SPEED SKATING</span>
+    </div>
+  </footer>
+
+  <!-- ==================== OWNER CONTROL BAR (FLOATING WHEN ACTIVE) ==================== -->
+  <div id="owner-control-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden w-[94vw] max-w-4xl rounded-2xl bg-[#120505]/95 border-2 border-gold px-4 sm:px-6 py-3.5 shadow-2xl backdrop-blur-xl">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold animate-ping"></span>
+        <div>
+          <div class="text-xs font-extrabold tracking-wider text-gold uppercase">Owner Edit Mode Active</div>
+          <div class="text-[11px] text-cream/80">Click any highlighted text on the page or edit contact links below, then export your ready-to-upload file.</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="owner-edit-links-btn" class="px-3.5 py-2 rounded-full border border-cream/30 text-cream text-xs font-extrabold hover:border-gold hover:text-gold transition cursor-pointer">
+          Edit Email &amp; Instagram
+        </button>
+        <button type="button" id="owner-export-html-btn" class="px-4 py-2 rounded-full bg-gold text-[#260b08] text-xs font-extrabold shadow-md hover:brightness-105 transition cursor-pointer">
+          Export Updated index.html ↓
+        </button>
+        <button type="button" id="owner-exit-btn" class="px-3 py-2 rounded-full bg-white/10 text-cream text-xs font-extrabold hover:bg-white/20 transition cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Links Editor Drawer inside Owner Bar -->
+    <div id="owner-links-drawer" class="hidden mt-3 pt-3 border-t border-cream/15 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+        <label for="owner-email-input" class="block text-[10px] font-extrabold tracking-widest text-gold uppercase mb-1">Your Contact Email</label>
+        <input id="owner-email-input" type="email" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-cream/25 text-cream text-xs focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label for="owner-ig-input" class="block text-[10px] font-extrabold tracking-widest text-gold uppercase mb-1">Your Instagram Profile URL</label>
+        <input id="owner-ig-input" type="url" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-cream/25 text-cream text-xs focus:outline-none focus:border-gold" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-notification" role="status" aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-5 py-3.5 rounded-full bg-ink border border-gold text-cream text-xs sm:text-sm font-extrabold shadow-2xl">
+    <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     *  EKANSH'S MASTER SITE CONFIGURATION (EDIT HERE ANYTIME IN PLAIN TEXT)
+     *  Tip: You can also use the "Owner Edit Mode" button in the footer to edit
+     *  visually in your browser and download a fresh index.html file!
+     * ============================================================================
+     */
+    const SITE_CONFIG = {
+      email: "ekansh.skating@example.com",
+      instagramUrl: "https://instagram.com/",
+      instagramHandle: "Instagram",
+      heroEyebrow: "Indian Endurance Inline Speed Skater",
+      firstName: "Ekansh",
+      middleName: "Kumar",
+      lastName: "N",
+      heroBio: "Endurance inline speed skater representing India — built for Points, Elimination, 10,000m Track/Road, and 42km Marathon racing.",
+      aboutHeading: "Built for<br />the distance.",
+      aboutParagraph1: "I’m Ekansh Kumar N, an Indian endurance inline speed skater competing on the national and international stage. When races stretch across 10,000m, 15,000m, and full 42km marathons, victory belongs to discipline, pack intelligence, and relentless aerobic engine.",
+      aboutParagraph2: "Balancing high-volume endurance blocks with a B.Sc. in Sports & Exercise Science in Bengaluru, every training session is structured around VO2 kinetics, lactate clearance, drafting efficiency, and decisive late-race kicks.",
+      highlightsHeading: "Endurance wins<br />the final laps."
+    };
+
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Apply SITE_CONFIG to DOM on load
+    function applySiteConfig() {
+      document.getElementById('email-display-text').textContent = SITE_CONFIG.email;
+      const igLink = document.getElementById('instagram-link');
+      if (igLink) igLink.href = SITE_CONFIG.instagramUrl;
+      const igLabel = document.getElementById('instagram-label');
+      if (igLabel) igLabel.textContent = SITE_CONFIG.instagramHandle;
+
+      document.querySelectorAll('[data-config-key]').forEach(el => {
+        const key = el.getAttribute('data-config-key');
+        if (SITE_CONFIG[key] !== undefined) {
+          if (key === 'aboutHeading' || key === 'highlightsHeading') {
+            el.innerHTML = SITE_CONFIG[key];
+          } else {
+            el.textContent = SITE_CONFIG[key];
+          }
+        }
+      });
+    }
+    applySiteConfig();
+
+    // -------------------- TOAST NOTIFICATION HELPER --------------------
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // Reliable Clipboard Copy Helper
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyEmailAddress() {
+      copyTextToClipboard(SITE_CONFIG.email, `Copied ${SITE_CONFIG.email} to clipboard`);
+    }
+
+    // -------------------- 1. STICKY HEADER & FULLSCREEN MENU OVERLAY --------------------
+    const stickyNav = document.getElementById('sticky-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        stickyNav.classList.add('bg-[#170909]/85', 'backdrop-blur-xl', 'border-b', 'border-cream/10', 'py-3');
+        stickyNav.classList.remove('py-4');
+      } else {
+        stickyNav.classList.remove('bg-[#170909]/85', 'backdrop-blur-xl', 'border-b', 'border-cream/10', 'py-3');
+        stickyNav.classList.add('py-4');
+      }
+    }, { passive: true });
+
+    const menuOverlay = document.getElementById('menu-overlay');
+    const menuOpenBtn = document.getElementById('menu-open-btn');
+    const menuCloseBtn = document.getElementById('menu-close-btn');
+    const menuLinks = document.querySelectorAll('.menu-link');
+
+    function openMenu() {
+      menuOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        menuOverlay.classList.remove('opacity-0');
+      });
+      menuOpenBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+      menuOverlay.classList.add('opacity-0');
+      menuOpenBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        menuOverlay.classList.add('hidden');
+      }, 280);
+    }
+
+    menuOpenBtn.addEventListener('click', openMenu);
+    menuCloseBtn.addEventListener('click', closeMenu);
+    menuLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!menuOverlay.classList.contains('hidden')) closeMenu();
+        if (!milestoneModal.classList.contains('hidden')) closeMilestoneModal();
+      }
+    });
+
+    // -------------------- 2. HERO PARALLAX RINGS & PORTRAIT 3D TILT + LIVE PHOTO UPLOAD --------------------
+    const heroSection = document.getElementById('top');
+    const trackRings = document.querySelectorAll('.track-ring');
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const normX = (e.clientX - rect.left) / rect.width - 0.5;
+      const normY = (e.clientY - rect.top) / rect.height - 0.5;
+
+      trackRings.forEach((ring) => {
+        const depth = parseFloat(ring.getAttribute('data-depth')) || 20;
+        const moveX = normX * depth;
+        const moveY = normY * depth;
+        ring.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotate(-17deg)`;
+      });
+    }, { passive: true });
+
+    // Arched Portrait 3D Tilt & Live Upload
+    const portraitWrapper = document.getElementById('portrait-tilt-wrapper');
+    const portraitCard = document.getElementById('portrait-card');
+    const portraitFileInput = document.getElementById('portrait-file-input');
+    const portraitPreviewImg = document.getElementById('portrait-preview-img');
+    const portraitPhotoOverlay = document.getElementById('portrait-photo-overlay');
+    const portraitPlaceholder = document.getElementById('portrait-placeholder');
+    const portraitControls = document.getElementById('portrait-controls');
+    const changePhotoBtn = document.getElementById('change-photo-btn');
+    const resetPhotoBtn = document.getElementById('reset-photo-btn');
+
+    portraitWrapper.addEventListener('mousemove', (e) => {
+      const rect = portraitWrapper.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      portraitCard.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+
+    portraitWrapper.addEventListener('mouseleave', () => {
+      portraitCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)';
+    });
+
+    // Trigger file chooser when clicking portrait card or "Change Photo"
+    portraitCard.addEventListener('click', (e) => {
+      if (e.target === resetPhotoBtn) return;
+      portraitFileInput.click();
+    });
+
+    changePhotoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      portraitFileInput.click();
+    });
+
+    portraitFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        portraitPreviewImg.src = event.target.result;
+        portraitPreviewImg.classList.remove('hidden');
+        portraitPhotoOverlay.classList.remove('hidden');
+        portraitPlaceholder.classList.add('hidden');
+        portraitControls.classList.remove('hidden');
+        showToast('Portrait preview updated inside arch frame!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetPhotoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      portraitFileInput.value = '';
+      portraitPreviewImg.src = '';
+      portraitPreviewImg.classList.add('hidden');
+      portraitPhotoOverlay.classList.add('hidden');
+      portraitPlaceholder.classList.remove('hidden');
+      portraitControls.classList.add('hidden');
+      showToast('Portrait frame reset to default');
+    });
+
+    // -------------------- 3. INTERACTIVE ATHLETE TELEMETRY & FOCUS EXPLORER --------------------
+    const telemetryData = [
+      {
+        tag: '01 / DISCIPLINE TELEMETRY',
+        title: 'Endurance & Pack Racing',
+        badge: '110mm / 125mm Endurance Setup',
+        desc: 'Engineered for high-pace Points, Elimination, and 42km Marathon racing — combining sustained aerobic threshold output, smart peloton positioning, and decisive late-race attacks.',
+        m1Label: 'Aerobic Threshold & Pack Tactics',
+        m1Val: '97%',
+        m2Label: 'Late-Race Elimination & Kick',
+        m2Val: '95%'
+      },
+      {
+        tag: '02 / NATIONAL REPRESENTATION',
+        title: 'Racing for Team India',
+        badge: 'Asian & European Circuits',
+        desc: 'Carrying the Indian tricolour across Asian Championships and prestigious European Cup endurance stages against the world’s deepest distance packs.',
+        m1Label: 'International Endurance Readiness',
+        m1Val: '98%',
+        m2Label: 'High-Pressure Pack Composure',
+        m2Val: '95%'
+      },
+      {
+        tag: '03 / MULTI-CIRCUIT ENDURANCE',
+        title: 'Track & Road Distances',
+        badge: '10,000m • 15,000m • 42km Marathon',
+        desc: 'Specialized across 10,000m Points-Elimination on banked tracks and grueling 15,000m Elimination and 42km road marathon circuits.',
+        m1Label: 'Sustained Tempo & Drafting Economy',
+        m1Val: '96%',
+        m2Label: 'Lactate Tolerance & Surge Recovery',
+        m2Val: '94%'
+      },
+      {
+        tag: '04 / ACADEMIC & PERFORMANCE EDGE',
+        title: 'Sports & Exercise Science',
+        badge: 'B.Sc. Bengaluru',
+        desc: 'Integrating exercise physiology, VO2 kinetics, lactate clearance, and biomechanical stride efficiency to turn scientific preparation into race-day endurance.',
+        m1Label: 'VO2 & Lactate Clearance Modeling',
+        m1Val: '97%',
+        m2Label: 'Recovery & Load Periodization',
+        m2Val: '95%'
+      }
+    ];
+
+    const telemetryCards = document.querySelectorAll('.telemetry-card');
+    telemetryCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const idx = parseInt(card.getAttribute('data-pillar'), 10);
+        const item = telemetryData[idx];
+        if (!item) return;
+
+        // Update active state styling on cards
+        telemetryCards.forEach((c, i) => {
+          const isSelected = i === idx;
+          c.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            c.classList.remove('border-cream/20', 'bg-white/[0.02]');
+            c.classList.add('border-gold', 'bg-cream/[0.08]');
+            c.querySelector('span:first-child').classList.replace('text-cream/60', 'text-gold');
+            c.querySelector('span:last-child').classList.replace('bg-cream/30', 'bg-gold');
+          } else {
+            c.classList.remove('border-gold', 'bg-cream/[0.08]');
+            c.classList.add('border-cream/20', 'bg-white/[0.02]');
+            c.querySelector('span:first-child').classList.replace('text-gold', 'text-cream/60');
+            c.querySelector('span:last-child').classList.replace('bg-gold', 'bg-cream/30');
+          }
+        });
+
+        // Update readout panel
+        document.getElementById('readout-tag').textContent = item.tag;
+        document.getElementById('readout-title').textContent = item.title;
+        document.getElementById('readout-badge').textContent = item.badge;
+        document.getElementById('readout-desc').textContent = item.desc;
+        document.getElementById('metric-1-label').textContent = item.m1Label;
+        document.getElementById('metric-1-val').textContent = item.m1Val;
+        document.getElementById('metric-1-bar').style.width = item.m1Val;
+        document.getElementById('metric-2-label').textContent = item.m2Label;
+        document.getElementById('metric-2-val').textContent = item.m2Val;
+        document.getElementById('metric-2-bar').style.width = item.m2Val;
+      });
+    });
+
+    // -------------------- 4. FILTERABLE MILESTONE SHOWCASE & DETAIL MODAL --------------------
+    const milestonesData = [
+      {
+        id: 0,
+        category: 'international',
+        categoryLabel: 'International',
+        location: 'Groß-Gerau & Geisingen, Germany',
+        title: 'European Cup Endurance Circuit',
+        shortDesc: 'Top-10 international finishes competing in high-speed Points and Elimination packs on Germany’s premier endurance circuits.',
+        fullSummary: 'Competed at the world-renowned European Cup stages in Groß-Gerau and Arena Geisingen, Germany — racing against deep international pelotons in tactical Points, Elimination, and distance events.',
+        bullets: [
+          'Achieved competitive Top-10 finishes against Olympic-caliber international endurance fields.',
+          'Executed disciplined peloton drafting and late-lap positioning on Geisingen’s fast 200m banked parabolic track.',
+          'Built resilience across multi-day European track and road endurance schedules.'
+        ],
+        tags: ['European Cup', 'Arena Geisingen', 'Groß-Gerau', 'Top-10 Finish']
+      },
+      {
+        id: 1,
+        category: 'international',
+        categoryLabel: 'International',
+        location: 'Beidaihe & Asian Circuits',
+        title: 'Asian Championships & Global Stage',
+        shortDesc: 'Representing India in international distance events — testing aerobic capacity and pack strategy against Asia’s and the world’s best.',
+        fullSummary: 'Selected to represent India on the international championship stage, competing across demanding Points-Elimination, 10,000m/15,000m, and road marathon races.',
+        bullets: [
+          'Represented Team India in premier international endurance inline speed skating events.',
+          'Managed high-tempo surges, breakaway cover, and tactical final-lap kicks under championship pressure.',
+          'Refined international pacing and race-fueling protocols for long-duration events.'
+        ],
+        tags: ['Asian Championships', 'Team India', 'Points-Elimination', 'Endurance']
+      },
+      {
+        id: 2,
+        category: 'national',
+        categoryLabel: 'National',
+        location: 'Chennai & National Circuits, India',
+        title: 'National Distance Podiums & Golds',
+        shortDesc: 'Multiple national podium finishes including gold-medal performances across championship Points, Elimination, and Road races.',
+        fullSummary: 'Consistent podium contender on the Indian national circuit, highlighted by gold-medal performances and dominant endurance races at the National Championships and India Skate Games in Chennai.',
+        bullets: [
+          'Multiple National Championship podium finishes, including gold-medal victories in endurance distances.',
+          'Delivered decisive late-race breaks and podium finishes at the India Skate Games in Chennai.',
+          'Established benchmark consistency across both 10,000m+ track and open-road marathon qualifiers.'
+        ],
+        tags: ['National Gold Medalist', 'India Skate Games', 'Chennai', '10,000m & Road']
+      },
+      {
+        id: 3,
+        category: 'science',
+        categoryLabel: 'Endurance & Science',
+        location: 'Bengaluru, Karnataka',
+        title: 'Sports Science & Endurance Engineering',
+        shortDesc: 'Combining high-mileage on-skate training with a B.Sc. in Sports & Exercise Science in Bengaluru to optimize VO2 and lactate clearance.',
+        fullSummary: 'Bridging real-world endurance racing with academic rigor through a B.Sc. in Sports & Exercise Science in Bengaluru — translating exercise physiology and biomechanics directly onto the track and road.',
+        bullets: [
+          'Pursuing B.Sc. in Sports & Exercise Science with a focus on endurance physiology.',
+          'Data-driven monitoring of VO2 kinetics, lactate threshold, and stride economy over long distances.',
+          'Structured aerobic base building, threshold intervals, and recovery protocols for peak championship readiness.'
+        ],
+        tags: ['B.Sc. Sports & Exercise Science', 'Bengaluru', 'VO2 & Lactate', 'Endurance Engine']
+      }
+    ];
+
+    const milestonesGrid = document.getElementById('milestones-grid');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    let currentFilter = 'all';
+    let currentModalIndex = 0;
+
+    function renderMilestones(filter) {
+      currentFilter = filter;
+      const filtered = filter === 'all'
+        ? milestonesData
+        : milestonesData.filter(m => m.category === filter);
+
+      milestonesGrid.innerHTML = filtered.map((m) => `
+        <article data-milestone-id="${m.id}"
+          class="milestone-card group relative p-6 sm:p-8 rounded-3xl border-t-2 border-parchmentAccent bg-[#ebe0cd]/65 hover:bg-[#e5d6bc] transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="px-3 py-1 rounded-full bg-parchmentInk/10 text-parchmentAccent text-[10px] font-extrabold tracking-[0.18em] uppercase">
+                ${m.categoryLabel}
+              </span>
+              <span class="text-xs font-bold text-[#674c43]">${m.location}</span>
+            </div>
+            <h3 class="text-2xl sm:text-[28px] font-black tracking-tight text-parchmentInk group-hover:text-parchmentAccent transition-colors">
+              ${m.title}
+            </h3>
+            <p class="mt-3 text-sm sm:text-base text-[#5a423a] leading-relaxed">
+              ${m.shortDesc}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-parchmentInk/10 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              ${m.tags.slice(0, 2).map(tag => `<span class="text-[11px] font-bold text-parchmentInk/70">#${tag}</span>`).join('')}
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-parchmentAccent group-hover:translate-x-1 transition-transform">
+              <span>Inspect Record</span>
+              <span>↗</span>
+            </span>
+          </div>
+        </article>
+      `).join('');
+
+      // Attach click handlers to rendered cards
+      document.querySelectorAll('.milestone-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = parseInt(card.getAttribute('data-milestone-id'), 10);
+          openMilestoneModal(id);
+        });
+      });
+    }
+
+    // Filter pill click listeners
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const selected = pill.getAttribute('data-filter');
+        filterPills.forEach(p => {
+          if (p === pill) {
+            p.classList.add('bg-parchmentInk', 'text-cream', 'shadow-sm');
+            p.classList.remove('border', 'border-parchmentInk/25', 'text-parchmentInk');
+          } else {
+            p.classList.remove('bg-parchmentInk', 'text-cream', 'shadow-sm');
+            p.classList.add('border', 'border-parchmentInk/25', 'text-parchmentInk');
+          }
+        });
+        renderMilestones(selected);
+      });
+    });
+
+    // Initial render
+    renderMilestones('all');
+
+    // Modal Controls
+    const milestoneModal = document.getElementById('milestone-modal');
+    const milestoneModalCard = document.getElementById('milestone-modal-card');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalPrevBtn = document.getElementById('modal-prev-btn');
+    const modalNextBtn = document.getElementById('modal-next-btn');
+
+    function populateModal(index) {
+      const m = milestonesData[index];
+      if (!m) return;
+      currentModalIndex = index;
+
+      document.getElementById('modal-category-badge').textContent = m.categoryLabel;
+      document.getElementById('modal-location').textContent = m.location;
+      document.getElementById('modal-title').textContent = m.title;
+      document.getElementById('modal-summary').textContent = m.fullSummary;
+
+      document.getElementById('modal-bullets').innerHTML = m.bullets.map(b => `
+        <li class="flex items-start gap-2.5">
+          <span class="text-parchmentAccent font-black mt-0.5">→</span>
+          <span>${b}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modal-tags').innerHTML = m.tags.map(t => `
+        <span class="px-3 py-1 rounded-full bg-parchmentInk/10 text-parchmentInk text-xs font-extrabold">${t}</span>
+      `).join('');
+
+      document.getElementById('modal-counter').textContent = `${index + 1} / ${milestonesData.length}`;
+    }
+
+    function openMilestoneModal(index) {
+      populateModal(index);
+      milestoneModal.classList.remove('hidden');
+      milestoneModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        milestoneModal.classList.remove('opacity-0');
+        milestoneModalCard.classList.remove('scale-95');
+        milestoneModalCard.classList.add('scale-100');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMilestoneModal() {
+      milestoneModal.classList.add('opacity-0');
+      milestoneModalCard.classList.remove('scale-100');
+      milestoneModalCard.classList.add('scale-95');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        milestoneModal.classList.add('hidden');
+        milestoneModal.classList.remove('flex');
+      }, 240);
+    }
+
+    modalCloseBtn.addEventListener('click', closeMilestoneModal);
+    milestoneModal.addEventListener('click', (e) => {
+      if (e.target === milestoneModal) closeMilestoneModal();
+    });
+
+    modalPrevBtn.addEventListener('click', () => {
+      const prevIdx = (currentModalIndex - 1 + milestonesData.length) % milestonesData.length;
+      populateModal(prevIdx);
+    });
+
+    modalNextBtn.addEventListener('click', () => {
+      const nextIdx = (currentModalIndex + 1) % milestonesData.length;
+      populateModal(nextIdx);
+    });
+
+    // -------------------- 5. INTERACTIVE SPONSORSHIP & COLLABORATION INQUIRY BUILDER --------------------
+    let selectedInquiryType = 'Brand Sponsorship';
+    const inquiryTypeBtns = document.querySelectorAll('.inquiry-type-btn');
+
+    inquiryTypeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedInquiryType = btn.getAttribute('data-type');
+        inquiryTypeBtns.forEach(b => {
+          const isMatch = b === btn;
+          const dot = b.querySelector('span:last-child');
+          if (isMatch) {
+            b.classList.remove('border-cream/20', 'bg-white/[0.03]', 'text-cream/80');
+            b.classList.add('border-gold', 'bg-gold/15', 'text-cream');
+            dot.textContent = '●';
+            dot.classList.replace('text-cream/30', 'text-gold');
+          } else {
+            b.classList.remove('border-gold', 'bg-gold/15', 'text-cream');
+            b.classList.add('border-cream/20', 'bg-white/[0.03]', 'text-cream/80');
+            dot.textContent = '○';
+            dot.classList.replace('text-gold', 'text-cream/30');
+          }
+        });
+      });
+    });
+
+    function buildFormattedInquiry() {
+      const name = document.getElementById('sender-name').value.trim() || 'Prospective Partner';
+      const org = document.getElementById('sender-org').value.trim();
+      const message = document.getElementById('sender-message').value.trim() ||
+        'Hi Ekansh, we would love to discuss an upcoming collaboration opportunity with you.';
+
+      const senderLine = org ? `${name} (${org})` : name;
+      const subject = `[${selectedInquiryType}] Inquiry for Ekansh Kumar N — ${senderLine}`;
+      const body = `Hi Ekansh,\n\nCategory: ${selectedInquiryType}\nFrom: ${senderLine}\n\nDetails:\n${message}\n\nBest regards,\n${senderLine}`;
+
+      return { subject, body };
+    }
+
+    document.getElementById('launch-mailto-btn').addEventListener('click', () => {
+      const { subject, body } = buildFormattedInquiry();
+      const mailtoUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
+      showToast('Opening pre-filled email client...');
+    });
+
+    document.getElementById('copy-inquiry-btn').addEventListener('click', () => {
+      const { subject, body } = buildFormattedInquiry();
+      const fullText = `To: ${SITE_CONFIG.email}\nSubject: ${subject}\n\n${body}`;
+      copyTextToClipboard(fullText, 'Formatted inquiry brief copied to clipboard!');
+    });
+
+    // -------------------- 6. BUILT-IN OWNER EDIT MODE & HTML EXPORTER --------------------
+    let ownerModeActive = false;
+    const ownerToggleBtn = document.getElementById('owner-mode-toggle-btn');
+    const ownerControlBar = document.getElementById('owner-control-bar');
+    const ownerExitBtn = document.getElementById('owner-exit-btn');
+    const ownerEditLinksBtn = document.getElementById('owner-edit-links-btn');
+    const ownerLinksDrawer = document.getElementById('owner-links-drawer');
+    const ownerEmailInput = document.getElementById('owner-email-input');
+    const ownerIgInput = document.getElementById('owner-ig-input');
+    const ownerExportHtmlBtn = document.getElementById('owner-export-html-btn');
+
+    function setOwnerMode(enabled) {
+      ownerModeActive = enabled;
+      const editableEls = document.querySelectorAll('[data-config-key]');
+
+      if (enabled) {
+        ownerControlBar.classList.remove('hidden');
+        ownerEmailInput.value = SITE_CONFIG.email;
+        ownerIgInput.value = SITE_CONFIG.instagramUrl;
+        editableEls.forEach(el => {
+          el.setAttribute('contenteditable', 'true');
+          el.classList.add('outline-dashed', 'outline-2', 'outline-gold/70', 'rounded-lg', 'px-1.5');
+        });
+        showToast('Owner Edit Mode enabled — click any outlined text to edit.');
+      } else {
+        ownerControlBar.classList.add('hidden');
+        ownerLinksDrawer.classList.add('hidden');
+        editableEls.forEach(el => {
+          el.removeAttribute('contenteditable');
+          el.classList.remove('outline-dashed', 'outline-2', 'outline-gold/70', 'rounded-lg', 'px-1.5');
+        });
+      }
+    }
+
+    ownerToggleBtn.addEventListener('click', () => setOwnerMode(!ownerModeActive));
+    ownerExitBtn.addEventListener('click', () => {
+      syncEditsToConfig();
+      setOwnerMode(false);
+      showToast('Changes applied to preview.');
+    });
+
+    ownerEditLinksBtn.addEventListener('click', () => {
+      ownerLinksDrawer.classList.toggle('hidden');
+    });
+
+    ownerEmailInput.addEventListener('input', (e) => {
+      SITE_CONFIG.email = e.target.value.trim() || 'ekansh.skating@example.com';
+      document.getElementById('email-display-text').textContent = SITE_CONFIG.email;
+    });
+
+    ownerIgInput.addEventListener('input', (e) => {
+      SITE_CONFIG.instagramUrl = e.target.value.trim() || 'https://instagram.com/';
+      document.getElementById('instagram-link').href = SITE_CONFIG.instagramUrl;
+    });
+
+    function syncEditsToConfig() {
+      document.querySelectorAll('[data-config-key]').forEach(el => {
+        const key = el.getAttribute('data-config-key');
+        if (key === 'aboutHeading' || key === 'highlightsHeading') {
+          SITE_CONFIG[key] = el.innerHTML;
+        } else {
+          SITE_CONFIG[key] = el.textContent.trim();
+        }
+      });
+    }
+
+    // Export a standalone, production-ready index.html with Ekansh's edits & photo baked in
+    ownerExportHtmlBtn.addEventListener('click', () => {
+      syncEditsToConfig();
+      const wasActive = ownerModeActive;
+      if (wasActive) setOwnerMode(false);
+
+      // Clone document to clean transient UI states before exporting
+      const docClone = document.documentElement.cloneNode(true);
+      const cloneOwnerBar = docClone.querySelector('#owner-control-bar');
+      if (cloneOwnerBar) cloneOwnerBar.classList.add('hidden');
+      const cloneToast = docClone.querySelector('#toast-notification');
+      if (cloneToast) cloneToast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+
+      // Update SITE_CONFIG literal inside the exported HTML script so future edits stay synced
+      const scripts = docClone.querySelectorAll('script');
+      scripts.forEach(s => {
+        if (s.textContent.includes('const SITE_CONFIG =')) {
+          s.textContent = s.textContent.replace(
+            /const SITE_CONFIG = \{[\s\S]*?\};/,
+            `const SITE_CONFIG = ${JSON.stringify(SITE_CONFIG, null, 6)};`
+          );
+        }
+      });
+
+      const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      if (wasActive) setOwnerMode(true);
+      showToast('Exported ready-to-upload index.html!');
+    });
+
+    // -------------------- SCROLL REVEAL OBSERVER --------------------
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
